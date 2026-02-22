@@ -1,0 +1,7 @@
+{
+  "name": "DocSeal",
+  "description": "Enterprise-grade digital signature platform for secure document workflows, audit trails, and PDF manipulation.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

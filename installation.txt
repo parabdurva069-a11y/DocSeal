@@ -1,0 +1,71 @@
+
+================================================================================
+DocSeal - Document Signature App Installation Guide
+================================================================================
+
+This project consists of a FastAPI (Python) backend and a React (TypeScript) frontend.
+
+PREREQUISITES:
+- Python 3.10+ installed
+- Node.js 18+ and npm/yarn installed
+- (Optional) PostgreSQL database (SQLite is used by default for ease of setup)
+
+--------------------------------------------------------------------------------
+STEP 1: BACKEND SETUP (Python FastAPI)
+--------------------------------------------------------------------------------
+1. Navigate to the backend directory:
+   cd backend
+
+2. Create a virtual environment:
+   python -m venv venv
+
+3. Activate the virtual environment:
+   - Windows: venv\Scripts\activate
+   - Mac/Linux: source venv/bin/activate
+
+4. Install dependencies:
+   pip install fastapi uvicorn sqlalchemy python-jose[cryptography] passlib[bcrypt] python-multipart pymupdf pillow python-dotenv
+
+   WHY:
+   - fastapi & uvicorn: The core web framework and server.
+   - sqlalchemy: ORM to interact with the database.
+   - python-jose & passlib: For secure JWT authentication and password hashing.
+   - pymupdf (fitz): Crucial for reading and modifying PDF files (adding signatures).
+   - pillow: Handling signature images.
+
+5. Create a .env file (optional, default values are provided in the code):
+   APP_SECRET=your_super_secret_key
+
+6. Run the backend:
+   uvicorn main:app --reload --port 8000
+
+--------------------------------------------------------------------------------
+STEP 2: FRONTEND SETUP (React + Tailwind)
+--------------------------------------------------------------------------------
+1. Navigate to the frontend directory:
+   cd frontend
+
+2. Install dependencies:
+   npm install
+
+   Note: Key libraries used:
+   - lucide-react (Icons)
+   - framer-motion (Smooth animations)
+   - tailwindcss (Styling)
+
+3. Run the development server:
+   npm run dev
+
+--------------------------------------------------------------------------------
+STEP 3: USAGE
+--------------------------------------------------------------------------------
+1. Open your browser and go to http://localhost:5173
+2. Register a new account.
+3. Upload a PDF document.
+4. Drag and drop your signature onto the document.
+5. Click 'Finalize' to generate the signed PDF and view the audit trail.
+
+--------------------------------------------------------------------------------
+TROUBLESHOOTING:
+- If PyMuPDF fails on certain systems, ensure you have the required build tools or use `pip install fitz`.
+- Ensure CORS is handled (already configured in backend/main.py for localhost:5173).
